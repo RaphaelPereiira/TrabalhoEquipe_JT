@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+
+<style>
+    body{background:#f3e9c9;}
+</style>
+
+<style>
+    body{font-family:Arial,sans-serif;margin:0px;text-align:center;}
+    .cabeçalho{background:#ffb300;padding:30px 20px;text-align:center;}
+</style>
+</head>
+<body>
+    <header class="cabeçalho">
+        <h1>Bico certo</h1>
+        <p>Vagas de descarregador, pedreiro, encanador e muito mais. Ache trabalho perto de você.</p>
+    </header> 
+
+    <main>
+
+    </main>
+</body>
+</html>
+<br>
+
+<style>
+    .barra-busca{display:flex;width:100%;gap:1px;}
+    input{flex:1;padding:10px;border-radius:5px;border:1px solid #ccc;}
+    button{padding:10px 20px;background:#004080;color:white;border:none;border-radius:5px;cursor:pointer;}
+    button:hover{background:#003366;}
+</style>
+<div class="barra-busca">
+    <input id="Buscar" placeholder="Buscar vaga ou cidade">
+    <button>Enviar</button>
+</div>
+
+<br>
+
+<style>
+    .container-caixas{display:flex;gap:10px;}
+    .caixa{padding:12px 20px;background:white;border:1px solid #ccc;border-radius:5px;cursor:pointer;user-select:none;transition:0.2s;}
+    .estilo{background:#ffb300;color:white;border-color: #ffb300;}
+</style>
+
+<div class="container-caixas">
+    <div class="caixa" onclick="mudarcor(this)">Caixa1</div>
+    <div class="caixa" onclick="mudarcor(this)">Caixa2</div>
+    <div class="caixa" onclick="mudarcor(this)">Caixa3</div>
+    <div class="caixa" onclick="mudarcor(this)">Caixa4</div>
+    <div class="caixa" onclick="mudarcor(this)">Caixa5</div>
+    <div class="caixa" onclick="mudarcor(this)">Caixa6</div>
+</div>
+
+<script>
+    function mudarcor(elemento){
+        elemento.classList.toggle("estilo");
+    }
+</script>
+
+<br>
+
+<style>
+    .container{display:flex;gap:10px;flex-wrap:wrap;}
+    .caixa1{border-radius:8px;background:white;border:1px solid #ccc;width:400px;height:190px;margin: 0 20px;padding:15px 20px;text-align:left;display: flex;flex-direction: column;}
+    .caixa2{border-radius:8px;margin: 0 20px;background:#ffb300;display: flex;border:1px solid #ccc;width:fit-content;height:5px;padding:12px 20px;display:flex;align-items:center;margin:0;font-weight: bold;}
+    .texto{background:#05b116;font-size:18px;padding:12px 20px;border-radius:5px;color:white;margin-top: auto;text-align: center}
+    .local {display:flex;align-items:center;gap:6px;}
+    .local img {height:1em;width:auto;}
+    .caixa1 h3 { margin: 12px 0 6px 0; }
+    .caixa1 p { margin: 4px 0; }
+</style>
+
+<div class="container">
+    <div class="caixa1"><div class="caixa2"><p>Auxiliar</p></div><h3>Auxiliar de motorista</h3><p class="local"><img src="pino-de-localizacao.png" alt="Ícone">Aracaju</p><p>R$ 80,00</p><button class="texto" onclick="window.open('https://wa.me/5579999999999?text=Tenho%20interesse%20na%20vaga%20de%20Auxiliar%20de%20motorista!', '_blank')">Chamar motorista no WhatsApp</button></div>
+</div>
+
+
+
+
+ 
