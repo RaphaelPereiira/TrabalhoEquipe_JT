@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bico Certo – Vagas de serviços</title>
+
+  <style>
+    /* ========== 1. VARIÁVEIS E TEMAS ========== */
+    :root {
+      --bg: #fff8ec;
+      --card: #fff;
+      --tx: #1d1d1b;
+      --mut: #6b6458;
+      --pri: #f59e0b;
+      --pri-d: #b45309;
+      --bd: #e8dcc4;
+
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Tema escuro automático */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #17140f;
+        --card: #221d15;
+        --tx: #f5efe3;
+        --mut: #b5ab99;
+        --bd: #3a3226;
+        --pri-d: #fbbf24;
+      }
+    }
+
+    /* Tema escuro forçado */
+    :root[data-theme="dark"] {
+      --bg: #17140f;
+      --card: #221d15;
+      --tx: #f5efe3;
+      --mut: #b5ab99;
+      --bd: #3a3226;
+      --pri-d: #fbbf24;
+    }
+
+    /* ========== 2. BASE ========== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font-family: system-ui, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    h2 {
+      margin-top: 36px;
+    }
+
+    /* ========== 3. ESTRUTURA ========== */
+    header {
+      background: var(--pri);
+      color: #1d1d1b;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 2rem;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--mut);
+      padding: 30px 0;
+    }
+
+    /* ========== 4. CAMPOS E FORMULÁRIO ========== */
+    input,
+    select,
+    button {
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+    }
+
+    #busca {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      max-width: 520px;
+    }
+
+    form button {
+      background: var(--pri);
+      color: #1d1d1b;
+      font-weight: 700;
+      cursor: pointer;
+      border: 0;
+    }
+
+    /* ========== 5. FILTRO DE CATEGORIAS (só CSS) ========== */
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filtros input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .filtros label {
+      padding: 10px 12px;
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      background: var(--card);
+      cursor: pointer;
+    }
+
+    .filtros input:checked + label {
+      background: var(--pri);
+      color: #1d1d1b;
+      border-color: var(--pri);
+      font-weight: 600;
+    }
+
+    .filtros input:focus-visible + label {
+      outline: 2px solid var(--pri-d);
+    }
+
+    main:has(#f-descarregador:checked) .card:not([data-cat="Descarregador"]),
+    main:has(#f-pedreiro:checked) .card:not([data-cat="Pedreiro"]),
+    main:has(#f-encanador:checked) .card:not([data-cat="Encanador"]),
+    main:has(#f-pintor:checked) .card:not([data-cat="Pintor"]),
+    main:has(#f-servente:checked) .card:not([data-cat="Servente"]) {
+      display: none;
+    }
+
+    /* ========== 6. CARTÕES DE VAGAS ========== */
+    #lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card[hidden] {
+      display: none;
+    }
+
+    .card h3 {
+      margin: 0;
+    }
+
+    .tag {
+      align-self: flex-start;
+      background: var(--pri);
+      color: #1d1d1b;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+    }
+
+    .mut {
+      color: var(--mut);
+      font-size: .9rem;
+    }
+
+    .pay {
+      color: var(--pri-d);
+      font-weight: 700;
+    }
+
+    .zap {
+      margin-top: auto;
+      text-align: center;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== CABEÇALHO ========== -->
+  <header>
+    <h1>🧱 Bico Certo</h1>
+    <p>Vagas de descarregador, pedreiro, encanador e muito mais. Ache trabalho perto de você.</p>
+  </header>
+
+  <main>
+    <!-- ========== BUSCA ========== -->
+    <input id="busca" type="search" placeholder="Buscar vaga ou cidade…">
+
+    <!-- ========== FILTROS (cada rádio fica colado no seu label) ========== -->
+    <div class="filtros">
+      <input type="radio" name="f" id="f-todas" checked><label for="f-todas">Todas</label>
+      <input type="radio" name="f" id="f-descarregador"><label for="f-descarregador">Descarregador</label>
+      <input type="radio" name="f" id="f-pedreiro"><label for="f-pedreiro">Pedreiro</label>
+      <input type="radio" name="f" id="f-encanador"><label for="f-encanador">Encanador</label>
+      <input type="radio" name="f" id="f-pintor"><label for="f-pintor">Pintor</label>
+      <input type="radio" name="f" id="f-servente"><label for="f-servente">Servente</label>
+    </div>
+
+    <!-- ========== LISTA DE VAGAS ========== -->
+    <div id="lista">
+      <article class="card" data-cat="Descarregador">
+        <span class="tag">Descarregador</span>
+        <h3>Descarregar caminhão de cimento</h3>
+        <div class="mut">📍 Aracaju</div>
+        <div class="pay">R$ 150/dia</div>
+        <a class="zap" href="https://wa.me/5579999890001">Chamar no WhatsApp</a>
+      </article>
+
+      <article class="card" data-cat="Pedreiro">
+        <span class="tag">Pedreiro</span>
+        <h3>Pedreiro para reforma de casa</h3>
+        <div class="mut">📍 Nossa Senhora do Socorro</div>
+        <div class="pay">R$ 220/dia</div>
+        <a class="zap" href="https://wa.me/5579999990002">Chamar no WhatsApp</a>
+      </article>
+
+      <article class="card" data-cat="Encanador">
+        <span class="tag">Encanador</span>
+        <h3>Encanador para instalação hidráulica</h3>
+        <div class="mut">📍 Aracaju</div>
+        <div class="pay">R$ 250/dia</div>
+        <a class="zap" href="https://wa.me/5579999990003">Chamar no WhatsApp</a>
+      </article>
+
+      <article class="card" data-cat="Servente">
+        <span class="tag">Servente</span>
+        <h3>Ajudante geral em obra</h3>
+        <div class="mut">📍 São Cristóvão</div>
+        <div class="pay">R$ 100/dia</div>
+        <a class="zap" href="https://wa.me/5579999990004">Chamar no WhatsApp</a>
+      </article>
+
+      <article class="card" data-cat="Pintor">
+        <span class="tag">Pintor</span>
+        <h3>Pintor de apartamento</h3>
+        <div class="mut">📍 Aracaju</div>
+        <div class="pay">R$ 1.800 (empreitada)</div>
+        <a class="zap" href="https://wa.me/5579999990005">Chamar no WhatsApp</a>
+      </article>
+    </div>
+
+    <!-- ========== PUBLICAR VAGA ========== -->
+    <h2>Publicar uma vaga</h2>
+    <form id="form">
+      <input name="titulo" placeholder="Título (ex.: Ajudante de pedreiro)" required>
+      <select name="cat">
+        <option>Descarregador</option>
+        <option>Pedreiro</option>
+        <option>Encanador</option>
+        <option>Pintor</option>
+        <option>Servente</option>
+      </select>
+      <input name="cidade" placeholder="Cidade" required>
+      <input name="pagto" placeholder="Pagamento (ex.: R$ 120/dia)" required>
+      <input name="tel" placeholder="WhatsApp com DDD (só números)" required pattern="[0-9]{10,11}">
+      <button type="submit">Publicar vaga</button>
+    </form>
+  </main>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer>© 2026 Bico Certo</footer>
+
+  <!-- ========== MODELO DE VAGA (usado pelo JavaScript) ========== -->
+  <template id="modelo">
+    <article class="card">
+      <span class="tag"></span>
+      <h3></h3>
+      <div class="mut local"></div>
+      <div class="pay"></div>
+      <a class="zap" href="#">Chamar no WhatsApp</a>
+    </article>
+  </template>
+
+</body>
+</html>
