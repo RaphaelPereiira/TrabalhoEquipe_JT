@@ -1,194 +1,1783 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Bico Certo</title>
+    <link rel="icon" href="data:image/png;base64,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" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+/* Reset mínimo (substitui o preflight do Tailwind usado no projeto original) */
+@layer base {
+  *, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+  h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+  ul, ol { list-style: none; }
+  a { color: inherit; text-decoration: inherit; }
+  svg { display: block; }
+  button, input, select, textarea { color: inherit; background: transparent; border-radius: 0; }
+  button, [role="button"] { cursor: pointer; }
+  textarea { resize: vertical; }
+  fieldset { min-width: 0; }
+  legend { padding: 0; }
+  [hidden] { display: none !important; }
+}
 
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
 
-<style>
-    * {
+:root {
+  color: #f8f4eb;
+  background: #13110e;
+  font-family: "DM Sans", sans-serif;
+  font-synthesis: none;
+  --orange: #f7a008;
+  --orange-light: #ffbd3d;
+  --green: #19ab57;
+  --surface: #201c16;
+  --surface-soft: #272119;
+  --line: #403626;
+  --muted: #b9aa94;
+}
+
+@layer base {
+  * {
     box-sizing: border-box;
-    }
-    body {
-        font-family: verdana, sans-serif;
-        margin: 0px;
-        padding: 0px;
-        background-color: #000000;
-    }
-    header {
-        background-color: #f59e0b;
-        padding: 50px;
-        text-align: center; 
-        width: 100%;
-    }
-    h1 {
-        font-size: 36px;
-        margin-top:0px;
-        margin-bottom: 50px;
-    }
-    nav a {
-        color: rgb(0, 0, 0);
-        margin: 0 40px;
-        text-decoration: none;
-        font-weight: bold;
-    }
-    nav a :hover {
-        text-decoration: underline;
-    }
-    a {
-        text-decoration: none;
-    }
+  }
 
-main {
-    display: flex;
-    justify-content: center;
+  html {
+    background: #13110e;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 78% 34%, rgba(247, 160, 8, 0.06), transparent 24rem),
+      #13110e;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 3px solid rgba(255, 189, 61, 0.5);
+    outline-offset: 3px;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-header {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 24px 46px;
+  color: #16130e;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 225, 142, 0.35), transparent 20rem),
+    var(--orange);
+  border-bottom: 1px solid #ffb52f;
+}
+
+.site-header--compact {
+  min-height: 112px;
+  align-items: flex-start;
+  padding: 24px max(24px, calc((100% - 1150px) / 2));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 4vw, 2.55rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.brand svg {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 3px 5px rgba(111, 62, 0, 0.18));
+}
+
+.site-header p {
+  margin: 22px 0 0;
+  font-size: 1.08rem;
+  text-align: center;
+}
+
+.header-actions {
+  position: fixed;
+  z-index: 20;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  gap: 10px;
+}
+
+.register-button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0 20px;
+  color: #f8f4eb;
+  background: #17130e;
+  border: 1px solid #17130e;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(85, 47, 0, 0.18);
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.register-button--client {
+  color: #20180d;
+  background: #ffe4aa;
+  border-color: rgba(38, 27, 11, 0.15);
+  box-shadow: 0 8px 20px rgba(85, 47, 0, 0.11);
+}
+
+.register-button--client:hover {
+  color: #f8f4eb;
+}
+
+.register-button--client span {
+  color: #8b5700;
+}
+
+.register-button:hover {
+  background: #2a2117;
+  transform: translateY(-2px);
+}
+
+.register-button span {
+  color: var(--orange-light);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.listing,
+.detail-page {
+  width: min(1150px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.listing {
+  padding: 24px 0 72px;
+}
+
+.discovery {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+}
+
+.search-field {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.search-field:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(247, 160, 8, 0.1);
+}
+
+.search-field svg {
+  width: 22px;
+  fill: none;
+  stroke: #8d8170;
+  stroke-width: 1.8;
+}
+
+.search-field input {
+  width: 100%;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-size: 1.05rem;
+}
+
+.search-field input::placeholder {
+  color: #8f8475;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.filter {
+  min-height: 46px;
+  padding: 0 17px;
+  color: #f5f0e7;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+.filter:hover {
+  transform: translateY(-2px);
+  border-color: #685536;
+}
+
+.filter.active {
+  color: #17130c;
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.results-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 48px 0 22px;
+}
+
+.eyebrow {
+  color: var(--orange-light);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.results-heading h1,
+.about h2 {
+  margin: 7px 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+
+.results-heading > p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.professional-card {
+  min-height: 296px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 18px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), transparent 45%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.professional-card:hover {
+  transform: translateY(-4px);
+  border-color: #705d3c;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.category-label {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 28px;
+  padding: 4px 12px;
+  color: #18130a;
+  background: var(--orange);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.availability {
+  color: #a99d8c;
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+.professional-card h2 {
+  margin: 20px 0 3px;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+}
+
+.profession {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+}
+
+.location svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--orange);
+}
+
+.location svg circle {
+  fill: #231b11;
+}
+
+.price {
+  margin: 14px 0 17px;
+  color: #ffc329;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.profile-link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  color: #f8f4eb;
+  background: #2b251d;
+  border: 1px solid #4b402f;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.profile-link span {
+  color: var(--orange-light);
+  font-size: 1.25rem;
+  transition: transform 160ms ease;
+}
+
+.professional-card:hover .profile-link span {
+  transform: translateX(3px);
+}
+
+.whatsapp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+  background: var(--green);
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 800;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.whatsapp-button:hover {
+  background: #12984b;
+  transform: translateY(-2px);
+}
+
+.whatsapp-button svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.whatsapp-button--icon {
+  width: 50px;
+  height: 50px;
+}
+
+.empty-state {
+  padding: 70px 24px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed #54462f;
+  border-radius: 15px;
+}
+
+.empty-state h2 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+}
+
+.empty-state p {
+  margin: 8px 0 24px;
+  color: var(--muted);
+}
+
+.detail-page {
+  padding: 32px 0 80px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.back-button:hover {
+  color: #fff;
+}
+
+.back-button span {
+  color: var(--orange);
+  font-size: 1.3rem;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  align-items: start;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.profile-panel,
+.contact-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.profile-panel {
+  padding: 34px;
+}
+
+.profile-intro {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.avatar {
+  width: 92px;
+  height: 92px;
+  flex: 0 0 92px;
+  display: grid;
+  place-items: center;
+  color: #241b0c;
+  background: linear-gradient(135deg, #ffc64b, var(--orange));
+  border: 4px solid #3a2e1c;
+  border-radius: 50%;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.profile-intro h1 {
+  margin: 10px 0 7px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.detail-facts {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1.5fr;
+  margin: 34px 0;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 20px;
+  border-right: 1px solid var(--line);
+}
+
+.detail-facts > div:first-child {
+  padding-left: 0;
+}
+
+.detail-facts > div:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.detail-facts span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.detail-facts strong {
+  font-size: 0.98rem;
+}
+
+.about p {
+  max-width: 680px;
+  margin: 14px 0 0;
+  color: #c9bda9;
+  line-height: 1.7;
+}
+
+.services {
+  margin-top: 32px;
+}
+
+.services h2 {
+  margin: 0 0 15px;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.15rem;
+}
+
+.services ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  color: #d7ccbb;
+  background: var(--surface-soft);
+  border: 1px solid #473b2a;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.services li span {
+  color: var(--orange-light);
+  font-weight: 800;
+}
+
+.feedback-section {
+  margin-top: 38px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+
+.feedback-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.feedback-heading h2 {
+  margin: 7px 0 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: -0.035em;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rating-summary > strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 1.9rem;
+}
+
+.rating-summary > div {
+  display: grid;
+  gap: 3px;
+}
+
+.rating-summary span {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star-icon {
+  width: 17px;
+  height: 17px;
+  fill: transparent;
+  stroke: #796b57;
+  stroke-width: 1.5;
+}
+
+.star-icon.filled {
+  fill: var(--orange);
+  stroke: var(--orange);
+}
+
+.review-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.review-card {
+  padding: 17px;
+  background: var(--surface-soft);
+  border: 1px solid #473b2a;
+  border-radius: 11px;
+}
+
+.review-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-avatar {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  color: #21190e;
+  background: var(--orange);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.review-meta > div:nth-child(2) {
+  display: grid;
+  gap: 1px;
+}
+
+.review-meta strong {
+  font-size: 0.9rem;
+}
+
+.review-meta span {
+  color: #8f8271;
+  font-size: 0.72rem;
+}
+
+.review-meta .stars {
+  margin-left: auto;
+}
+
+.review-meta .star-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.review-card p {
+  margin: 12px 0 0 48px;
+  color: #c9bda9;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.no-reviews {
+  margin-top: 22px;
+  padding: 22px;
+  color: #d8ccbb;
+  background: var(--surface-soft);
+  border: 1px dashed #584a34;
+  border-radius: 11px;
+  text-align: center;
+}
+
+.no-reviews p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+.feedback-form {
+  display: grid;
+  gap: 15px;
+  margin-top: 22px;
+  padding: 20px;
+  background: #181510;
+  border: 1px solid #453a29;
+  border-radius: 12px;
+}
+
+.feedback-form h3 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.05rem;
+}
+
+.feedback-form-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+}
+
+.feedback-form label {
+  display: grid;
+  gap: 7px;
+}
+
+.feedback-form label > span,
+.feedback-form legend {
+  color: #cfc4b4;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.feedback-form fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  color: #f8f4eb;
+  background: #211d17;
+  border: 1px solid #4a3f30;
+  border-radius: 8px;
+  outline: none;
+}
+
+.feedback-form input {
+  height: 45px;
+}
+
+.feedback-form textarea {
+  resize: vertical;
+}
+
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder {
+  color: #766c5e;
+}
+
+.feedback-form input:focus,
+.feedback-form textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(247, 160, 8, 0.1);
+}
+
+.rating-picker {
+  height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rating-picker button {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.rating-picker .star-icon {
+  width: 26px;
+  height: 26px;
+  transition: transform 140ms ease;
+}
+
+.rating-picker button:hover .star-icon {
+  transform: scale(1.14);
+}
+
+.submit-review {
+  min-height: 46px;
+  justify-self: end;
+  padding: 0 18px;
+  color: #1b150b;
+  background: var(--orange);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.submit-review:hover {
+  background: var(--orange-light);
+}
+
+.contact-panel {
+  position: sticky;
+  top: 24px;
+  padding: 28px;
+}
+
+.contact-caption {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.detail-price {
+  display: block;
+  margin-top: 5px;
+  color: #ffc329;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.8rem;
+}
+
+.contact-panel p {
+  margin: 18px 0 24px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.whatsapp-button--large {
+  min-height: 56px;
+  width: 100%;
+}
+
+.contact-panel small {
+  display: block;
+  margin-top: 15px;
+  color: #897d6d;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 7, 5, 0.82);
+  backdrop-filter: blur(8px);
+  overflow-y: auto;
+  animation: backdrop-in 160ms ease-out;
+}
+
+.registration-modal {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 48px);
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid #57492f;
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  overflow-y: auto;
+  animation: modal-in 200ms ease-out;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-header h2 {
+  margin: 6px 0 5px;
+  font-family: "Manrope", sans-serif;
+  font-size: 1.7rem;
+  letter-spacing: -0.035em;
+}
+
+.modal-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.modal-close {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: #d8cdbd;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #fff;
+  border-color: #6a5738;
+}
+
+.modal-close svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.registration-form {
+  display: grid;
+  gap: 18px;
+  padding-top: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.registration-form label {
+  display: grid;
+  gap: 7px;
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.registration-form label > span {
+  color: #dbd1c2;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.registration-form input,
+.registration-form select,
+.registration-form textarea {
+  width: 100%;
+  color: #f8f4eb;
+  background: #17140f;
+  border: 1px solid #473c2b;
+  border-radius: 9px;
+  outline: 0;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.registration-form input,
+.registration-form select {
+  height: 48px;
+  padding: 0 13px;
+}
+
+.registration-form textarea {
+  min-height: 105px;
+  padding: 12px 13px;
+  resize: vertical;
+}
+
+.registration-form input::placeholder,
+.registration-form textarea::placeholder {
+  color: #776d5f;
+}
+
+.registration-form input:focus,
+.registration-form select:focus,
+.registration-form textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(247, 160, 8, 0.1);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 4px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.form-actions > span {
+  color: #8e8271;
+  font-size: 0.78rem;
+}
+
+.form-actions kbd {
+  padding: 2px 6px;
+  color: #cfc3b3;
+  background: #17140f;
+  border: 1px solid #4d4130;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.form-actions > div {
+  display: flex;
+  gap: 10px;
+}
+
+.cancel-button,
+.submit-button {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.cancel-button {
+  color: #d6cbbc;
+  background: transparent;
+  border: 1px solid #4d4130;
+}
+
+.submit-button {
+  color: #18130b;
+  background: var(--orange);
+  border: 1px solid var(--orange);
+}
+
+.cancel-button:hover {
+  color: #fff;
+  border-color: #715d3d;
+}
+
+.submit-button:hover {
+  background: var(--orange-light);
+  transform: translateY(-1px);
+}
+
+.success-toast {
+  position: fixed;
+  z-index: 60;
+  right: 24px;
+  bottom: 24px;
+  max-width: min(430px, calc(100% - 28px));
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 15px;
+  color: #ecfff3;
+  background: #126c39;
+  border: 1px solid #249d58;
+  border-radius: 11px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+  font-weight: 700;
+  animation: modal-in 200ms ease-out;
+}
+
+.success-toast > svg {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+.success-toast button {
+  display: grid;
+  place-items: center;
+  margin-left: 5px;
+  padding: 3px;
+  color: #d5f7e2;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.success-toast button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .site-header {
+    min-height: 220px;
+    padding: 30px 20px 35px;
+  }
+
+  .site-header--compact {
+    min-height: auto;
     align-items: center;
-    gap: 25px;
-    flex-wrap: wrap;
-    margin-top: 60px;
-}
+    padding: 18px 20px;
+  }
 
-.quadrado {
-    background-color: #221d15;
-    width: 250px;
-    height: 250px;
-    border-radius: 10px;
-    box-shadow: 0px 3px 10px rgba(0,0,0,0.15);
-    display: flex;
+  .brand {
+    font-size: 1.9rem;
+  }
+
+  .site-header p {
+    max-width: 330px;
+    margin-top: 15px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .header-actions {
+    top: 14px;
+    right: 14px;
     flex-direction: column;
-    align-items: left;
-}
-.quadrado h2 {
-    color: #f59e0b;
-    text-align: center;
-}
+    align-items: flex-end;
+    gap: 7px;
+  }
 
-.quadrado p {
-    margin: 9px 0;
-    text-align: left;
-}
+  .register-button {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+  }
 
+  .success-toast {
+    right: 14px;
+    bottom: 14px;
+  }
 
-</style>
-  <header>
-      <h1>Bico Certo</h1>
-      <nav>
-          <a href="#">Início</a>
-          <a href="#">Profissionais</a>
-          <a href="#">Serviços</a>
-      </nav>
-</header>
-<style>
-    button {
-    background-color: #221d15;
-    color: white; 
-    display: block;
-    border: none;
-    }
-</style>
+  .listing,
+  .detail-page {
+    width: min(100% - 28px, 1150px);
+  }
 
-<main>
-    <div class="filtro">
-        <button>Pedreiro</button>
-        <button>Encanador</button>
-        <button>Pintor</button>
-        <button>Jardineiro</button>
-    </div>
+  .filters {
+    flex-wrap: nowrap;
+    margin-right: -14px;
+    padding-right: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 
-<style>
-    h2 {
-        color: white;
-    }
-    p {
-        color: white;
-    }
-    
-</style>
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
 
+  .filter {
+    flex: 0 0 auto;
+  }
 
+  .results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 36px;
+  }
 
-</main>
+  .results-heading > p {
+    font-size: 0.9rem;
+  }
 
-<main>
-    <div class="quadrado">
-        <h2>Pedreiro</h2>
-        <p>Profissionais para obras e reformas.</p>
-        <p>📍 Aracaju</p>
-        <a href="https://wa.me/5579999890001">
-    <button>Chamar no WhatsApp</button>
-        </a> 
-    </div>
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
 
-    <div class="quadrado">
-        <h2>Encanador</h2>
-        <p>Serviços hidráulicos.</p>
-        <p>📍 Aracaju</p>
-        <a href="https://wa.me/5579999890001">
-    <button>Chamar no WhatsApp</button>
-        </a>
-    </div>
+  .professional-card {
+    min-height: 280px;
+  }
 
-    <div class="quadrado">
-        <h2>Eletricista</h2>
-        <p>Instalações e reparos elétricos.</p>
-        <p>📍 Aracaju</p>
-        <a href="https://wa.me/5579999890001">
-    <button>Chamar no WhatsApp</button>
-        </a>
-    </div>
+  .detail-page {
+    padding-top: 20px;
+  }
 
-    <div class="quadrado">
-        <h2>Jardineiro</h2>
-        <p>Cuidados com jardins.</p>
-        <p>📍 Aracaju</p>
-        <a href="https://wa.me/5579999890001">
-    <button>Chamar no WhatsApp</button>
-        </a>
-    </div>
+  .profile-panel {
+    padding: 24px 20px;
+  }
 
-    <div class="quadrado">
-        <h2>Pintor</h2>
-        <p>Profissionais para pinturas.</p>
-        <p>📍 Aracaju</p>
-        <a href="https://wa.me/5579999890001">
-    <button>Chamar no WhatsApp</button>
-        </a> 
-    </div>
-</main>
-<style>
-  button {
-    background-color: #38b538;
-    color: white;
-    display: block;
-    border: none;
-}
-  .quadrado a {
-    background-color: #32b43a;
-    color: white;
-    padding: 10px;
+  .profile-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .avatar {
+    width: 74px;
+    height: 74px;
+    flex-basis: 74px;
+    font-size: 1.35rem;
+  }
+
+  .detail-facts {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .detail-facts > div,
+  .detail-facts > div:first-child,
+  .detail-facts > div:last-child {
+    padding: 0;
+    border: 0;
+  }
+
+  .contact-panel {
+    padding: 24px 20px;
+  }
+
+  .feedback-heading,
+  .feedback-form-top {
+    align-items: flex-start;
+    grid-template-columns: 1fr;
+  }
+
+  .feedback-heading {
+    flex-direction: column;
+  }
+
+  .review-card p {
+    margin-left: 0;
+  }
+
+  .submit-review {
     width: 100%;
-    max-width: 200px;
-    border-radius: 10px;
-    text-align: center;
-    margin: 0 auto;
-    margin-top: auto;
-    margin-bottom: 20px;
+  }
+
+  .modal-backdrop {
+    align-items: start;
+    padding: 14px;
+  }
+
+  .registration-modal {
+    max-height: calc(100vh - 28px);
+    padding: 24px 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .form-actions > div {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+  }
 }
-</style>
 
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
 
+    <script>
+      "use strict";
 
+      /* ---------- Dados ---------- */
+      const categories = ["Todas", "Descarregador", "Pedreiro", "Encanador", "Pintor", "Servente"];
 
+      let professionals = [
+        { id: 1, name: "João Carlos", profession: "Descarregador", city: "Aracaju", price: "R$ 150/dia", age: 34, experience: 8, phone: "5579999990001", availability: "Disponível hoje",
+          description: "Profissional ágil e cuidadoso, com experiência em descarga de materiais pesados e organização de canteiros de obra.",
+          services: ["Descarga de cimento", "Mudanças", "Organização de materiais"] },
+        { id: 2, name: "Marcos Oliveira", profession: "Pedreiro", city: "Nossa Senhora do Socorro", price: "R$ 220/dia", age: 42, experience: 17, phone: "5579999990002", availability: "Disponível esta semana",
+          description: "Pedreiro especializado em reformas residenciais, com acabamento caprichado e compromisso com o prazo combinado.",
+          services: ["Reformas", "Alvenaria", "Pisos e revestimentos"] },
+        { id: 3, name: "Rafael Santos", profession: "Encanador", city: "Aracaju", price: "R$ 250/dia", age: 29, experience: 7, phone: "5579999990003", availability: "Disponível amanhã",
+          description: "Atendimento residencial para instalações e reparos hidráulicos, sempre com diagnóstico claro antes do serviço.",
+          services: ["Instalações hidráulicas", "Caça-vazamento", "Troca de torneiras"] },
+        { id: 4, name: "Paulo Henrique", profession: "Servente", city: "São Cristóvão", price: "R$ 100/dia", age: 26, experience: 4, phone: "5579999990004", availability: "Disponível hoje",
+          description: "Ajudante de obra responsável, pontual e acostumado a apoiar equipes em serviços de pequeno e médio porte.",
+          services: ["Preparo de massa", "Limpeza de obra", "Apoio em alvenaria"] },
+        { id: 5, name: "André Luiz", profession: "Pintor", city: "Aracaju", price: "R$ 1.800/empreitada", age: 38, experience: 12, phone: "5579999990005", availability: "Agenda a partir de segunda",
+          description: "Pintor residencial com foco em preparação de paredes, pintura interna e entrega de ambientes limpos e bem acabados.",
+          services: ["Pintura interna", "Massa corrida", "Texturas"] },
+        { id: 6, name: "Carlos Eduardo", profession: "Pedreiro", city: "Barra dos Coqueiros", price: "R$ 240/dia", age: 45, experience: 21, phone: "5579999990006", availability: "Disponível em 3 dias",
+          description: "Profissional experiente para construção e reforma, do levantamento de paredes aos acabamentos finais.",
+          services: ["Construção", "Reboco", "Contrapiso"] },
+      ];
 
+      const reviewsByProfessional = {
+        1: [{ id: 1, author: "Fernanda Lima", rating: 5, comment: "Muito pontual e cuidadoso com os materiais. Recomendo o trabalho.", date: "12 mar. 2026" }],
+        2: [
+          { id: 2, author: "Roberto Alves", rating: 5, comment: "A reforma ficou ótima e foi entregue no prazo combinado.", date: "8 mar. 2026" },
+          { id: 3, author: "Luciana Souza", rating: 4, comment: "Bom atendimento e acabamento muito bem feito.", date: "27 fev. 2026" },
+        ],
+        3: [{ id: 4, author: "Maria Clara", rating: 5, comment: "Resolveu o vazamento rapidamente e explicou todo o serviço.", date: "2 mar. 2026" }],
+      };
 
+      const clients = []; // clientes cadastrados (em memória)
 
+      /* ---------- Estado ---------- */
+      const state = { search: "", category: "Todas", selectedId: null };
+      const app = document.getElementById("app");
 
+      /* ---------- Utilidades ---------- */
+      const esc = (value) =>
+        String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+      const lower = (v) => v.toLocaleLowerCase("pt-BR");
 
+      function whatsappUrl(p) {
+        const message = encodeURIComponent(
+          `Olá, ${p.name}! Encontrei seu perfil no Bico Certo e gostaria de saber mais sobre o seu serviço de ${p.profession.toLowerCase()}.`
+        );
+        return `https://wa.me/${p.phone}?text=${message}`;
+      }
 
+      /* ---------- Ícones ---------- */
+      const brandIcon = `<svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="7" fill="#fff0d0"/><path d="M4 6h14v8H4zm17 0h17v8H21zM4 17h8v8H4zm11 0h16v8H15zm19 0h4v8h-4zM4 28h14v8H4zm17 0h17v8H21z" fill="#eb6048"/><path d="M18 6h3v8h-3M12 17h3v8h-3m16-8h3v8h-3M18 28h3v8h-3" stroke="#ff9f80" stroke-width="2"/></svg>`;
+      const pinIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.05 7-12a7 7 0 1 0-14 0c0 5.95 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>`;
+      const whatsappIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.4-1.7a11.7 11.7 0 0 0 5.6 1.4c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4Zm-8.3 18.2c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.7 9.7 0 1 1 8.5 4.7Zm5.3-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1a7.9 7.9 0 0 1-2.3-1.4 8.7 8.7 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5L9.2 7c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.3-.4-.4-.7-.6Z"/></svg>`;
+      const starIcon = (filled) =>
+        `<svg class="star-icon${filled ? " filled" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.7 2.75 5.57 6.15.9-4.45 4.33 1.05 6.12L12 16.73l-5.5 2.89 1.05-6.12L3.1 9.17l6.15-.9L12 2.7Z"/></svg>`;
+      const closeIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+      const checkIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>`;
+      const stars = (n) => [1, 2, 3, 4, 5].map((s) => starIcon(s <= n)).join("");
 
+      /* ---------- Componentes (retornam HTML) ---------- */
+      const brand = () => `<div class="brand" aria-label="Bico Certo">${brandIcon}<span>Bico Certo</span></div>`;
 
+      function header(compact) {
+        if (compact) return `<header class="site-header site-header--compact">${brand()}</header>`;
+        return `<header class="site-header">
+          ${brand()}
+          <p>Profissionais de confiança para sua obra. Encontre ajuda perto de você.</p>
+          <div class="header-actions">
+            <button type="button" class="register-button register-button--client" data-action="open-client"><span aria-hidden="true">+</span>Cadastrar cliente</button>
+            <button type="button" class="register-button" data-action="open-pro"><span aria-hidden="true">+</span>Cadastrar serviço</button>
+          </div>
+        </header>`;
+      }
 
+      function card(p) {
+        return `<article class="professional-card" role="button" tabindex="0" data-action="select" data-id="${p.id}" aria-label="Ver perfil de ${esc(p.name)}">
+          <div class="card-topline"><span class="category-label">${esc(p.profession)}</span><span class="availability">${esc(p.availability)}</span></div>
+          <h2>${esc(p.name)}</h2>
+          <p class="profession">${esc(p.profession)}</p>
+          <div class="location">${pinIcon}<span>${esc(p.city)}</span></div>
+          <p class="price">${esc(p.price)}</p>
+          <div class="card-actions">
+            <button type="button" class="profile-link" data-action="select" data-id="${p.id}">Ver perfil<span aria-hidden="true">→</span></button>
+            <a class="whatsapp-button whatsapp-button--icon" href="${whatsappUrl(p)}" target="_blank" rel="noreferrer" aria-label="Chamar ${esc(p.name)} no WhatsApp">${whatsappIcon}</a>
+          </div>
+        </article>`;
+      }
 
+      function visibleProfessionals() {
+        const term = lower(state.search.trim());
+        return professionals.filter((p) => {
+          const okCat = state.category === "Todas" || p.profession === state.category;
+          const okSearch = !term || [p.name, p.profession, p.city].some((v) => lower(v).includes(term));
+          return okCat && okSearch;
+        });
+      }
 
+      function resultsHTML() {
+        const list = visibleProfessionals();
+        const count = `${list.length} ${list.length === 1 ? "profissional encontrado" : "profissionais encontrados"}`;
+        const body = list.length
+          ? `<section class="card-grid" aria-live="polite">${list.map(card).join("")}</section>`
+          : `<div class="empty-state"><h2>Nenhum profissional encontrado</h2><p>Tente buscar por outra profissão, nome ou cidade.</p><button type="button" class="filter active" data-action="clear-search">Limpar busca</button></div>`;
+        return `<div class="results-heading">
+            <div><span class="eyebrow">Profissionais disponíveis</span><h1>Encontre a pessoa certa para o serviço</h1></div>
+            <p>${count}</p>
+          </div>${body}`;
+      }
+
+      function filtersHTML() {
+        return categories
+          .map((c) => `<button type="button" class="filter${state.category === c ? " active" : ""}" data-action="filter" data-category="${esc(c)}" aria-pressed="${state.category === c}">${esc(c)}</button>`)
+          .join("");
+      }
+
+      function renderListing() {
+        app.innerHTML = `${header(false)}
+          <main class="listing">
+            <section class="discovery" aria-label="Buscar profissionais">
+              <label class="search-field">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <span class="sr-only">Buscar profissional ou cidade</span>
+                <input type="search" id="search" value="${esc(state.search)}" placeholder="Buscar profissional ou cidade..." />
+              </label>
+              <div class="filters" id="filters" aria-label="Filtrar por profissão">${filtersHTML()}</div>
+            </section>
+            <div id="results">${resultsHTML()}</div>
+          </main>`;
+      }
+
+      function updateResults() {
+        document.getElementById("results").innerHTML = resultsHTML();
+        document.getElementById("filters").innerHTML = filtersHTML();
+        const search = document.getElementById("search");
+        if (search && search.value !== state.search) search.value = state.search;
+      }
+
+      function renderDetail() {
+        const p = professionals.find((x) => x.id === state.selectedId);
+        if (!p) return showListing();
+        const reviews = reviewsByProfessional[p.id] || [];
+        const avg = reviews.length ? reviews.reduce((t, r) => t + r.rating, 0) / reviews.length : 0;
+        const initials = p.name.split(" ").slice(0, 2).map((w) => w[0]).join("");
+
+        const reviewsHTML = reviews.length
+          ? `<div class="review-list">${reviews.map((r) => `
+              <article class="review-card">
+                <div class="review-meta">
+                  <div class="review-avatar" aria-hidden="true">${esc(r.author.charAt(0).toUpperCase())}</div>
+                  <div><strong>${esc(r.author)}</strong><span>${esc(r.date)}</span></div>
+                  <div class="stars" aria-label="${r.rating} de 5 estrelas">${stars(r.rating)}</div>
+                </div>
+                <p>${esc(r.comment)}</p>
+              </article>`).join("")}</div>`
+          : `<div class="no-reviews"><strong>Ainda não há avaliações</strong><p>Seja a primeira pessoa a contar como foi o serviço.</p></div>`;
+
+        app.innerHTML = `${header(true)}
+          <main class="detail-page">
+            <button type="button" class="back-button" data-action="back"><span aria-hidden="true">←</span>Voltar para profissionais</button>
+            <div class="detail-layout">
+              <section class="profile-panel">
+                <div class="profile-intro">
+                  <div class="avatar" aria-hidden="true">${esc(initials)}</div>
+                  <div>
+                    <span class="category-label">${esc(p.profession)}</span>
+                    <h1>${esc(p.name)}</h1>
+                    <div class="location">${pinIcon}<span>${esc(p.city)}, SE</span></div>
+                  </div>
+                </div>
+                <div class="detail-facts">
+                  <div><span>Idade</span><strong>${p.age} anos</strong></div>
+                  <div><span>Experiência</span><strong>${p.experience} anos</strong></div>
+                  <div><span>Disponibilidade</span><strong>${esc(p.availability)}</strong></div>
+                </div>
+                <div class="about">
+                  <span class="eyebrow">Sobre o profissional</span>
+                  <h2>Experiência para fazer bem feito</h2>
+                  <p>${esc(p.description)}</p>
+                </div>
+                <div class="services">
+                  <h2>Serviços realizados</h2>
+                  <ul>${p.services.map((s) => `<li><span aria-hidden="true">✓</span>${esc(s)}</li>`).join("")}</ul>
+                </div>
+                <section class="feedback-section">
+                  <div class="feedback-heading">
+                    <div><span class="eyebrow">Avaliações dos clientes</span><h2>Feedback sobre o profissional</h2></div>
+                    <div class="rating-summary" aria-label="${avg.toFixed(1)} de 5">
+                      <strong>${reviews.length ? avg.toFixed(1) : "Novo"}</strong>
+                      <div>
+                        <div class="stars" aria-hidden="true">${stars(Math.round(avg))}</div>
+                        <span>${reviews.length} ${reviews.length === 1 ? "avaliação" : "avaliações"}</span>
+                      </div>
+                    </div>
+                  </div>
+                  ${reviewsHTML}
+                  <form class="feedback-form" id="review-form">
+                    <h3>Deixe sua avaliação</h3>
+                    <div class="feedback-form-top">
+                      <label><span>Seu nome</span><input type="text" name="author" placeholder="Como você se chama?" required /></label>
+                      <fieldset>
+                        <legend>Sua nota</legend>
+                        <div class="rating-picker" id="rating-picker" data-rating="5">
+                          ${[1, 2, 3, 4, 5].map((s) => `<button type="button" data-action="rate" data-star="${s}" aria-label="Dar nota ${s}">${starIcon(true)}</button>`).join("")}
+                        </div>
+                      </fieldset>
+                    </div>
+                    <label><span>Seu comentário</span><textarea name="comment" rows="3" placeholder="Conte como foi sua experiência com o serviço." required></textarea></label>
+                    <button type="submit" class="submit-review">Publicar feedback</button>
+                  </form>
+                </section>
+              </section>
+              <aside class="contact-panel">
+                <span class="contact-caption">Valor do serviço</span>
+                <strong class="detail-price">${esc(p.price)}</strong>
+                <p>Combine os detalhes, tire suas dúvidas e confirme a disponibilidade diretamente com o profissional.</p>
+                <a class="whatsapp-button whatsapp-button--large" href="${whatsappUrl(p)}" target="_blank" rel="noreferrer">${whatsappIcon}Chamar no WhatsApp</a>
+                <small>Você será direcionado para uma conversa com ${esc(p.name)}.</small>
+              </aside>
+            </div>
+          </main>`;
+      }
+
+      /* ---------- Navegação ---------- */
+      function showListing() {
+        state.selectedId = null;
+        renderListing();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function showDetail(id) {
+        state.selectedId = id;
+        renderDetail();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ---------- Modais ---------- */
+      let closeModalFn = null;
+
+      function openModal(html, onSubmit) {
+        closeModal();
+        const wrap = document.createElement("div");
+        wrap.className = "modal-backdrop";
+        wrap.innerHTML = html;
+        const prevOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        const onKey = (e) => { if (e.key === "Escape") closeModal(); };
+        window.addEventListener("keydown", onKey);
+        wrap.addEventListener("mousedown", (e) => { if (e.target === wrap) closeModal(); });
+        wrap.addEventListener("click", (e) => { if (e.target.closest("[data-modal-close]")) closeModal(); });
+        wrap.querySelector("form").addEventListener("submit", (e) => {
+          e.preventDefault();
+          onSubmit(new FormData(e.currentTarget));
+        });
+
+        closeModalFn = () => {
+          window.removeEventListener("keydown", onKey);
+          document.body.style.overflow = prevOverflow;
+          wrap.remove();
+          closeModalFn = null;
+        };
+        document.body.appendChild(wrap);
+        const first = wrap.querySelector("[autofocus]");
+        if (first) first.focus();
+      }
+      function closeModal() { if (closeModalFn) closeModalFn(); }
+
+      const normalizePhone = (raw) => {
+        const digits = String(raw).replace(/\D/g, "");
+        return digits.startsWith("55") ? digits : `55${digits}`;
+      };
+
+      function modalHeader(eyebrow, id, title, subtitle, closeLabel) {
+        return `<div class="modal-header">
+          <div><span class="eyebrow">${eyebrow}</span><h2 id="${id}">${title}</h2><p>${subtitle}</p></div>
+          <button type="button" class="modal-close" data-modal-close aria-label="${closeLabel}">${closeIcon}</button>
+        </div>`;
+      }
+      const formActions = (submitLabel) => `<div class="form-actions">
+          <span>Pressione <kbd>Esc</kbd> para sair</span>
+          <div><button type="button" class="cancel-button" data-modal-close>Cancelar</button><button type="submit" class="submit-button">${submitLabel}</button></div>
+        </div>`;
+
+      function openProfessionalModal() {
+        const options = categories.slice(1).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        openModal(`<section class="registration-modal" role="dialog" aria-modal="true" aria-labelledby="registration-title">
+          ${modalHeader("Novo anúncio", "registration-title", "Cadastrar serviço", "Preencha seus dados para aparecer na lista de profissionais.", "Fechar cadastro")}
+          <form class="registration-form">
+            <div class="form-grid">
+              <label><span>Nome completo</span><input name="name" type="text" placeholder="Seu nome" autofocus required /></label>
+              <label><span>Profissão</span><select name="profession" required><option value="" disabled selected>Selecione</option>${options}</select></label>
+              <label><span>Cidade</span><input name="city" type="text" placeholder="Ex.: Aracaju" required /></label>
+              <label><span>Preço</span><input name="price" type="text" placeholder="Ex.: R$ 200/dia" required /></label>
+              <label><span>Idade</span><input name="age" type="number" min="18" max="100" placeholder="Ex.: 35" required /></label>
+              <label><span>Anos de experiência</span><input name="experience" type="number" min="0" max="80" placeholder="Ex.: 8" required /></label>
+              <label><span>WhatsApp</span><input name="phone" type="tel" inputmode="tel" placeholder="(79) 99999-9999" minlength="10" required /></label>
+              <label><span>Disponibilidade</span><input name="availability" type="text" placeholder="Ex.: Disponível hoje" required /></label>
+            </div>
+            <label><span>Serviços realizados</span><input name="services" type="text" placeholder="Separe por vírgulas: Reformas, pisos, alvenaria" required /></label>
+            <label><span>Sobre você e seu trabalho</span><textarea name="description" rows="4" placeholder="Conte um pouco sobre sua experiência e forma de trabalho." required></textarea></label>
+            ${formActions("Publicar serviço")}
+          </form>
+        </section>`, (fd) => {
+          professionals.unshift({
+            id: Date.now(),
+            name: String(fd.get("name")).trim(),
+            profession: String(fd.get("profession")),
+            city: String(fd.get("city")).trim(),
+            price: String(fd.get("price")).trim(),
+            age: Number(fd.get("age")),
+            experience: Number(fd.get("experience")),
+            phone: normalizePhone(fd.get("phone")),
+            availability: String(fd.get("availability")).trim(),
+            description: String(fd.get("description")).trim(),
+            services: String(fd.get("services")).split(",").map((s) => s.trim()).filter(Boolean),
+          });
+          closeModal();
+          updateResults();
+          window.scrollTo({ top: 190, behavior: "smooth" });
+        });
+      }
+
+      function openClientModal() {
+        const options = categories.slice(1).map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        openModal(`<section class="registration-modal client-registration-modal" role="dialog" aria-modal="true" aria-labelledby="client-registration-title">
+          ${modalHeader("Nova conta", "client-registration-title", "Cadastrar cliente", "Crie seu cadastro para encontrar o profissional ideal.", "Fechar cadastro de cliente")}
+          <form class="registration-form">
+            <div class="form-grid">
+              <label><span>Nome completo</span><input name="name" type="text" placeholder="Seu nome" autofocus required /></label>
+              <label><span>Cidade</span><input name="city" type="text" placeholder="Ex.: Aracaju" required /></label>
+              <label><span>WhatsApp</span><input name="phone" type="tel" inputmode="tel" placeholder="(79) 99999-9999" minlength="10" required /></label>
+              <label><span>E-mail</span><input name="email" type="email" placeholder="voce@email.com" required /></label>
+              <label class="form-field-wide"><span>Serviço que está procurando</span><select name="desiredService" required><option value="" disabled selected>Selecione uma categoria</option>${options}</select></label>
+            </div>
+            <label><span>Conte o que você precisa</span><textarea name="details" rows="4" placeholder="Descreva o serviço, local e quando gostaria de realizá-lo." required></textarea></label>
+            ${formActions("Criar cadastro")}
+          </form>
+        </section>`, (fd) => {
+          const client = {
+            id: Date.now(),
+            name: String(fd.get("name")).trim(),
+            city: String(fd.get("city")).trim(),
+            phone: normalizePhone(fd.get("phone")),
+            email: String(fd.get("email")).trim(),
+            desiredService: String(fd.get("desiredService")),
+            details: String(fd.get("details")).trim(),
+          };
+          clients.unshift(client);
+          closeModal();
+          showToast(`Cadastro de ${client.name} realizado com sucesso.`);
+        });
+      }
+
+      /* ---------- Toast ---------- */
+      function showToast(message) {
+        closeToast();
+        const el = document.createElement("div");
+        el.className = "success-toast";
+        el.id = "toast";
+        el.setAttribute("role", "status");
+        el.innerHTML = `${checkIcon}<span>${esc(message)}</span><button type="button" data-action="close-toast" aria-label="Fechar confirmação">${closeIcon}</button>`;
+        document.body.appendChild(el);
+      }
+      function closeToast() { const t = document.getElementById("toast"); if (t) t.remove(); }
+
+      /* ---------- Eventos ---------- */
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("a.whatsapp-button")) return; // deixa o link abrir
+        const el = e.target.closest("[data-action]");
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === "select") showDetail(Number(el.dataset.id));
+        else if (action === "back") showListing();
+        else if (action === "filter") { state.category = el.dataset.category; updateResults(); }
+        else if (action === "clear-search") { state.search = ""; state.category = "Todas"; updateResults(); }
+        else if (action === "open-pro") openProfessionalModal();
+        else if (action === "open-client") openClientModal();
+        else if (action === "close-toast") closeToast();
+        else if (action === "rate") {
+          const n = Number(el.dataset.star);
+          const picker = document.getElementById("rating-picker");
+          picker.dataset.rating = n;
+          picker.querySelectorAll("button").forEach((b, i) => {
+            b.querySelector(".star-icon").classList.toggle("filled", i + 1 <= n);
+            b.setAttribute("aria-pressed", String(i + 1 === n));
+          });
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches('.professional-card[role="button"]')) {
+          e.preventDefault();
+          showDetail(Number(e.target.dataset.id));
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "search") { state.search = e.target.value; updateResults(); }
+      });
+
+      document.addEventListener("submit", (e) => {
+        if (e.target.id !== "review-form") return;
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const rating = Number(document.getElementById("rating-picker").dataset.rating);
+        const id = state.selectedId;
+        (reviewsByProfessional[id] = reviewsByProfessional[id] || []).unshift({
+          id: Date.now(),
+          author: String(fd.get("author")).trim(),
+          rating,
+          comment: String(fd.get("comment")).trim(),
+          date: new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric" }).format(new Date()),
+        });
+        const y = window.scrollY;
+        renderDetail();
+        window.scrollTo({ top: y });
+      });
+
+      renderListing();
+    </script>
+  </body>
+</html>
