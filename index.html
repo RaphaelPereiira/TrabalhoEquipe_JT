@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13110e">
+  <title>Bico Certo</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <div>
+        <div class="marca">Bico <span>Certo</span></div>
+        <p>O serviço que você precisa, o profissional que procura.</p>
+      </div>
+
+      <div id="barra-conta" class="barra-conta" hidden>
+        <span id="identificacao"></span>
+        <button id="sair" type="button" class="secundario">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="mensagem" class="mensagem" role="status" hidden></p>
+
+    <!-- TELA 1: login e criação de conta -->
+    <section id="tela-acesso" class="painel acesso">
+      <h1 id="titulo-acesso">Entrar no Bico Certo</h1>
+
+      <form id="form-acesso">
+        <fieldset>
+          <legend>Como você quer acessar?</legend>
+          <div class="escolha-perfil">
+            <label>
+              <input type="radio" name="perfil" value="contratante" checked>
+              <span><strong>Contratante</strong><small>Quero contratar</small></span>
+            </label>
+            <label>
+              <input type="radio" name="perfil" value="prestador">
+              <span><strong>Prestador</strong><small>Quero oferecer serviços</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label id="campo-nome" hidden>
+          Nome completo
+          <input id="nome" name="nome" maxlength="80" autocomplete="name">
+        </label>
+
+        <label>
+          E-mail
+          <input name="email" type="email" required maxlength="150"
+                 autocomplete="username" placeholder="voce@exemplo.com">
+        </label>
+
+        <label>
+          Senha
+          <input id="senha" name="senha" type="password" required
+                 maxlength="128" autocomplete="current-password">
+        </label>
+
+        <button id="confirmar-acesso" class="primario">Entrar</button>
+        <button id="alternar-acesso" class="secundario" type="button">
+          Criar uma conta
+        </button>
+      </form>
+    </section>
+
+    <!-- TELA 2: catálogo do contratante -->
+    <section id="tela-catalogo" hidden>
+      <div class="titulo-secao">
+        <p class="legenda">Profissionais disponíveis</p>
+        <h1>Encontre a pessoa certa para o serviço</h1>
+      </div>
+
+      <label class="campo-busca">
+        Buscar por nome, serviço ou cidade
+        <input id="busca" type="search" placeholder="Ex.: pintor ou Aracaju">
+      </label>
+
+      <div id="filtros" class="filtros" role="group"
+           aria-label="Filtrar por profissão"></div>
+
+      <p id="quantidade" class="texto-suave" aria-live="polite"></p>
+      <div id="lista-profissionais" class="grade"></div>
+
+      <div id="busca-vazia" class="painel" hidden>
+        <h2>Nenhum profissional encontrado</h2>
+        <p>Tente outra profissão, nome ou cidade.</p>
+        <button id="limpar-busca" type="button" class="secundario">
+          Limpar busca
+        </button>
+      </div>
+    </section>
+
+    <!-- TELA 3: área do prestador -->
+    <section id="tela-prestador" hidden>
+      <div class="titulo-secao">
+        <p class="legenda">Área do prestador</p>
+        <h1>Cadastrar um serviço</h1>
+        <p>Os contratantes verão estes dados no catálogo de profissionais.</p>
+      </div>
+
+      <form id="form-servico" class="painel">
+        <div class="duas-colunas">
+          <label>
+            Profissão
+            <select name="profissao" id="profissao" required>
+              <option value="">Selecione a profissão</option>
+            </select>
+          </label>
+
+          <label>
+            Cidade de atendimento
+            <input name="cidade" required maxlength="80" placeholder="Ex.: Aracaju">
+          </label>
+
+          <label>
+            Preço ou forma de cobrança
+            <input name="preco" required maxlength="80" placeholder="Ex.: R$ 180/dia">
+          </label>
+
+          <label>
+            WhatsApp com DDD
+            <input name="telefone" type="tel" required maxlength="22"
+                   placeholder="Ex.: (79) 99999-1234">
+          </label>
+
+          <label>
+            Idade
+            <input name="idade" type="number" min="18" max="100" required>
+          </label>
+
+          <label>
+            Anos de experiência
+            <input name="experiencia" type="number" min="0" max="80" required>
+          </label>
+        </div>
+
+        <label>
+          Disponibilidade
+          <input name="disponibilidade" required maxlength="90"
+                 placeholder="Ex.: Disponível de segunda a sexta">
+        </label>
+
+        <label>
+          Serviços oferecidos
+          <input name="servicos" required maxlength="250"
+                 placeholder="Ex.: Pintura interna, massa corrida, texturas">
+          <small>Separe os serviços com vírgulas.</small>
+        </label>
+
+        <label>
+          Sobre seu trabalho
+          <textarea name="descricao" rows="4" maxlength="800" required
+                    placeholder="Conte sobre sua experiência e o serviço que realiza."></textarea>
+        </label>
+
+        <button class="primario">Publicar serviço</button>
+      </form>
+
+      <div class="titulo-secao">
+        <h2>Meus serviços publicados</h2>
+      </div>
+      <p id="prestador-vazio" class="texto-suave">Você ainda não publicou serviços.</p>
+      <div id="meus-servicos" class="grade"></div>
+    </section>
+
+    <!-- TELA 4: ficha do profissional -->
+    <section id="tela-detalhes" hidden>
+      <button id="voltar" class="secundario" type="button">← Voltar</button>
+
+      <div class="detalhes-layout">
+        <article class="painel ficha">
+          <span id="det-profissao" class="etiqueta"></span>
+          <h1 id="det-nome"></h1>
+          <p id="det-cidade" class="texto-suave"></p>
+
+          <dl class="fatos">
+            <div><dt>Idade</dt><dd id="det-idade"></dd></div>
+            <div><dt>Experiência</dt><dd id="det-experiencia"></dd></div>
+            <div><dt>Disponibilidade</dt><dd id="det-disponibilidade"></dd></div>
+          </dl>
+
+          <h2>Sobre o profissional</h2>
+          <p id="det-descricao"></p>
+
+          <h2>Serviços oferecidos</h2>
+          <ul id="det-servicos"></ul>
+
+          <h2>Avaliações dos clientes</h2>
+          <p id="resumo-avaliacoes" class="texto-suave"></p>
+          <div id="lista-avaliacoes"></div>
+
+          <form id="form-avaliacao">
+            <h3>Deixe sua avaliação</h3>
+            <label>
+              Sua nota
+              <select name="nota" required>
+                <option value="5">5 — Excelente</option>
+                <option value="4">4 — Muito bom</option>
+                <option value="3">3 — Bom</option>
+                <option value="2">2 — Regular</option>
+                <option value="1">1 — Ruim</option>
+              </select>
+            </label>
+            <label>
+              Seu comentário
+              <textarea name="comentario" rows="3" required maxlength="600"></textarea>
+            </label>
+            <button class="primario">Publicar avaliação</button>
+          </form>
+        </article>
+
+        <aside class="painel contato">
+          <p class="legenda">Valor do serviço</p>
+          <strong id="det-preco" class="preco"></strong>
+          <p>Converse com o profissional para combinar os detalhes.</p>
+          <a id="det-whatsapp" class="whatsapp" target="_blank" rel="noopener noreferrer">
+            Chamar no WhatsApp
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- O JavaScript usa este modelo para montar cada cartão. -->
+  <template id="modelo-cartao">
+    <article class="cartao">
+      <div class="topo-cartao">
+        <span class="etiqueta profissao"></span>
+        <small class="disponibilidade"></small>
+      </div>
+      <h2 class="nome"></h2>
+      <p class="cidade texto-suave"></p>
+      <p class="servicos-cartao"></p>
+      <strong class="preco"></strong>
+      <div class="acoes-cartao">
+        <button class="ver-perfil secundario" type="button">Ver perfil →</button>
+        <a class="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </article>
+  </template>
+
+  <template id="modelo-avaliacao">
+    <article class="avaliacao">
+      <strong class="autor"></strong>
+      <span class="estrelas"></span>
+      <small class="data texto-suave"></small>
+      <p class="comentario"></p>
+    </article>
+  </template>
+
+  <footer>Bico Certo</footer>
+</body>
+</html>
